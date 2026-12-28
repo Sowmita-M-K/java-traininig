@@ -1,57 +1,28 @@
-
-import java.util.Random;
-import java.util.Scanner;
-
-public class Main {
-
-    static void getComputerChoice(int number) {
-        if (number == 1) {
-            System.out.println("computer chose: (1) Rock ");
-        }
-        else if (number == 2) {
-            System.out.println("Computer chose: (2) Paper");
-        }
-        else {
-            System.out.println("Computer chose: (3) Scissors");
-        }
+class calculator{
+    int add(int a,int b){
+        return a+b;
     }
-
-    static void startGame(int n, int number) {
-
-        System.out.println("okey! You chosee : " + n);
-
-        if (n == number) {
-            System.out.println("huh!Draw same choice");
-        }
-        else if ((n == 1 && number == 3) ||
-                 (n == 2 && number == 1) ||
-                 (n == 3 && number == 2)) {
-
-            System.out.println("You Win!");
-        }
-        else {
-            System.out.println("Computer Wins!");
-        }
+    int add(int a,int b , int c){
+        return a+b+c;
     }
+    double add(double a,double b){
+        return a+b;
+    }
+    double add (int a,double b){
+        return a+b;
+    }
+    double add(double b , int a){
+        return b+a;
+    }
+}
+public class Main{
+    public static void main(String[] args){
+        calculator c = new calculator();
+        System.out.println("return the 2 add"+ c.add(10,20));
+        System.out.println("retuen the 3 sum"+c.add(10,20,30));
+        System.out.println("return the double add"+c.add(10.29,12.12));
+        System.out.println("return the diff add"+c.add(10,12.012));
+        System.out.println("return the diff add"+c.add(10.123,12.012));
 
-    public static void main(String args[]) {
-
-        Scanner sc = new Scanner(System.in);
-        Random r = new Random();
-        System.out.println("game is started!,enter the below invalid number");
-        System.out.println("1. Rock");
-        System.out.println("2. Paper");
-        System.out.println("3. Scissors");
-
-        System.out.print("your choice is: ");
-        int user = sc.nextInt();
-
-        int number = r.nextInt(3) + 1;
-
-        getComputerChoice(number);
-
-        startGame(user, number);
-
-        sc.close();
     }
 }

@@ -1,26 +1,23 @@
-class animals {
-    void eat(){
-        System.out.println("animal is eating");
-    }  
+abstract class animals {
+    abstract void sound();
 }
-class cat extends animal{
-    void meow(){
-        System.out.println("cat is meowing");
+class Dog extends animals{
+    @Override
+    void sound(){
+        System.out.println("dog barks");
     }
 }
-class dog extends animal{
-    void bark(){
-        System.out.println("dog is barking");
+class cat extends animals{
+    @Override
+    void sound(){
+        System.out.println("cat memows");
     }
 }
 public class Main{
     public static void main(String args[]){
+        Dog d = new Dog();
         cat c = new cat();
-        dog d = new dog();
-        c.eat();
-        d.eat();
-        d.bark();
-        c.meow();
-
+        d.sound();
+        c.sound();
     }
 }
